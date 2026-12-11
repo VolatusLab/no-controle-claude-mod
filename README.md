@@ -14,7 +14,7 @@ Mod do Claude Code que mantém uma faixa colorida sobre o prompt com o que impor
 | `Sonnet 5.5`, `effort medium` | azul-claro | Modelo e effort da conversa principal, como a última requisição os usou. |
 | `↑120k ↓8k` | azul-claro | `↑` tokens de entrada da última resposta (contexto); `↓` tokens de saída somados na sessão. |
 
-As janelas de limite só aparecem em contas de assinatura, depois da primeira resposta da sessão. Modelo, effort e `↓` aparecem a partir da primeira requisição depois que o mod carrega.
+As janelas de limite só aparecem em contas de assinatura, depois da primeira resposta da sessão. O modelo aparece logo na largada; effort e `↓` aparecem a partir da primeira requisição depois que o mod carrega (o Claude Code não expõe o effort antes disso).
 
 Tudo é calculado localmente com dados do próprio Claude Code (sem rede, sem token). A contagem regressiva atualiza a cada segundo, **sem custo de tokens**: não é uma requisição ao modelo.
 

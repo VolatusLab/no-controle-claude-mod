@@ -29,6 +29,7 @@ const STYLE: Record<Tone, { color?: string; weight?: 'bold'; dimColor?: boolean 
 let limits: readonly SessionRateLimit[] = []
 let cache: SessionPromptCache | undefined
 let model: string | undefined
+let fallbackModel: string | undefined
 let effort: string | undefined
 let inputTokens = 0
 let outputTokens = 0
@@ -98,7 +99,8 @@ function compose(nowMs: number): Seg[] {
   }
 
   const info: Seg[] = []
-  if (model !== undefined) info.push({ t: model, tone: 'info' })
+  const shownModel = model ?? fallbackModel
+  if (shownModel !== undefined) info.push({ t: shownModel, tone: 'info' })
   if (effort !== undefined) info.push({ t: `effort ${effort}`, tone: 'info' })
   if (inputTokens > 0 || outputTokens > 0) {
     info.push({ t: `↑${compact(inputTokens)} ↓${compact(outputTokens)}`, tone: 'info' })
@@ -118,6 +120,14 @@ function compose(nowMs: number): Seg[] {
 
 // Recompõe e só grava no átomo (o que redesenha a faixa) quando o texto muda.
 async function refresh($: EngineInterface): Promise<void> {
+  // Até a primeira requisição não há `turn.step`: o modelo vem do engine (acompanha /model).
+  if (model === undefined) {
+    try {
+      fallbackModel = prettyModel(await $.session.model())
+    } catch {
+      fallbackModel = undefined
+    }
+  }
   const segs = compose(await $.clock.now())
   const key = JSON.stringify(segs)
   if (key === lastKey) return
@@ -150,6 +160,8 @@ export const register: Register = on => {
   })
 
   on('session.start', async ($, e, next) => {
+    // Versões antigas deste mod fixavam o texto em $.ui.status; limpa o que ficou preso.
+    $.ui.status(undefined)
     outputTokens = await read($, outTotal)
     const usage = await $.session.usage()
     limits = usage.rateLimits
