@@ -1,8 +1,9 @@
 {
   "name": "no-controle",
-  "version": "0.1.0",
-  "description": "No Controle | Claude Mod: limites de uso (5h/7d) e tempo do cache de prompt numa linha sob o prompt.",
+  "version": "0.2.0",
+  "description": "No Controle | Claude Mod: limites de uso (5h/7d), cache de prompt, modelo, effort e tokens numa faixa colorida sobre o prompt.",
   "license": "MIT",
   "author": { "name": "VolatusLab" },
-  "repository": "https://github.com/VolatusLab/no-controle-claude-mod"
+  "repository": "https://github.com/VolatusLab/no-controle-claude-mod",
+  "types": "./types/index.d.ts"
 }
