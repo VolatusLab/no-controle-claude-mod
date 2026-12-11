@@ -1,0 +1,11 @@
+{
+  "name": "no-controle-claude-mod",
+  "owner": { "name": "VolatusLab" },
+  "plugins": [
+    {
+      "name": "no-controle",
+      "source": "./",
+      "description": "Limites de uso (5h/7d) e tempo do cache de prompt numa linha sob o prompt do Claude Code."
+    }
+  ]
+}
